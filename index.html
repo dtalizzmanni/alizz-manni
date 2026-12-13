@@ -316,6 +316,25 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .p1 .scr{background:var(--mint)}.p2 .scr{background:var(--sun)}.p3 .scr{background:var(--lilac)}.p4 .scr{background:var(--pink)}
 .proj h3{font-size:1.5rem}
 .proj p{margin:4px 0 0;color:var(--soft)}
+/* loader 0→100 (ORA touch) */
+#loader{position:fixed;inset:0;z-index:100;background:#0f0d17;color:#f3f1fb;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 max(24px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));direction:ltr;transition:opacity .5s ease,visibility .5s}
+#loader b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(5rem,18vw,12rem);line-height:.9}
+#loader span{font-family:"Instrument Serif",serif;font-size:clamp(2rem,6vw,4rem);color:var(--sun);margin-inline-start:6px;margin-bottom:.3em}
+#loader.done{opacity:0;visibility:hidden}
+.loading .w1,.loading .w2,.loading .c-phone,.loading .c-card{animation-play-state:paused}
+
+/* calm black band (ORA touch) */
+.night{background:#0f0d17;color:#f3f1fb;margin-block:40px;position:relative}
+.night .sec-head p,.night .proj p{color:#a9a5c4}
+.night .squiggle{color:var(--sun)}
+.night .kind{background:transparent;color:#f3f1fb;border-color:rgba(255,255,255,.35)}
+.night .frame{box-shadow:8px 8px 0 var(--sun);border-color:#f3f1fb}
+.night .phone-frame{border-color:#f3f1fb;box-shadow:8px 8px 0 var(--coral)}
+.night .specs span{color:var(--ink)}
+.night a.proj:hover h3{color:var(--sun)}
+.night .proj p.credit{color:var(--ink)}
+.en-tag{display:block;font-family:"Instrument Serif",serif;font-size:1.6rem;color:#a9a5c4;margin-bottom:4px}
+.en-tag em{color:var(--sun)}
 .kind{display:inline-block;font-size:.82rem;font-weight:600;padding:2px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--white);margin-bottom:6px}
 .work .film{grid-row:span 2}
 .proj p.credit{margin-top:10px;font-size:.88rem;font-weight:500;color:var(--ink);display:inline-block;padding:3px 12px;border-radius:10px;background:color-mix(in srgb,var(--mint) 25%,#fff);border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
@@ -365,6 +384,7 @@ footer{padding-block:40px 28px;overflow:hidden}
 </head>
 <body>
 
+<div id="loader" aria-hidden="true"><b id="pct">0</b><span>%</span></div>
 <div dir="rtl">
 <nav aria-label="القائمة">
   <div class="wrap">
@@ -503,9 +523,9 @@ footer{padding-block:40px 28px;overflow:hidden}
   </div>
 </section>
 
-<section id="work" style="padding-top:0">
+<section id="work" class="night">
   <div class="wrap">
-    <div class="sec-head"><h2>من أعمالي</h2><p>مشاريع حقيقية بنيتها ونشرتها للناس.</p></div>
+    <div class="sec-head"><span class="en-tag" dir="ltr"><em>Selected</em> work</span><h2>من أعمالي</h2><p>مشاريع حقيقية بنيتها ونشرتها للناس.</p></div>
     <div class="work">
       <div class="proj film">
         <div class="phone-frame"><video id="film" src="assets/basmatak-film.mp4" poster="assets/basmatak-poster.png" controls playsinline preload="none"></video></div>
@@ -615,6 +635,12 @@ if(!REDUCE && matchMedia('(pointer:fine)').matches){
   addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
     sts.forEach((s,i)=>{const d=(i%3+1)*10;s.style.translate=`${x*d}px ${y*d}px`;});});
 }
+
+// ---------- loader 0 → 100 ----------
+(()=>{const L=$('loader'),R=document.documentElement;if(REDUCE){L.remove();return;}R.classList.add('loading');let n=0;const p=$('pct');
+  const finish=()=>{L.classList.add('done');R.classList.remove('loading');};
+  const t=setInterval(()=>{n=Math.min(100,n+Math.ceil((100-n)/6));p.textContent=n;if(n>=100){clearInterval(t);setTimeout(finish,200);}},45);
+  setTimeout(finish,2200);})();
 
 // ---------- whatsapp: put the number here in international format, e.g. '9665XXXXXXXX' ----------
 const WA_NUMBER='';
