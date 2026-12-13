@@ -353,6 +353,8 @@ dialog#order::backdrop{background:rgba(30,27,75,.45);backdrop-filter:blur(4px)}
 .o-hint.small{font-size:.85rem;margin-top:12px}
 .o-err{color:#c0392b;font-weight:600;margin:10px 0 0}
 .o-go{margin-top:18px;width:100%}
+.o-steps{margin:14px 0 0;padding:12px 30px 12px 14px;background:var(--paper);border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:14px;display:grid;gap:4px;font-size:.92rem;color:var(--ink)}
+.o-steps li::marker{font-family:var(--f-display);font-weight:700;color:var(--blue)}
 .o-ok{width:56px;height:56px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:grid;place-items:center;font-size:1.6rem;font-weight:800}
 #o-sum{white-space:pre-wrap;font-family:var(--f-body);background:var(--paper);border:2px dashed var(--ink);border-radius:14px;padding:12px 14px;font-size:.92rem;margin:14px 0;max-height:220px;overflow:auto}
 .o-actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -696,11 +698,13 @@ footer{padding-block:40px 28px;overflow:hidden}
       <label>وش تحتاج بالضبط؟<textarea id="o-det" name="det" rows="3" placeholder="اكتب فكرتك في سطرين: الصفحات، الألوان، أي مثال يعجبك..."></textarea></label>
       <p class="o-err" id="o-err" hidden>اكتب اسمك ورقم جوالك عشان أقدر أتواصل معك.</p>
       <button type="submit" class="btn blue o-go">أصدر رقم الطلب</button>
+      <ol class="o-steps"><li>عبّي اسمك ورقم جوالك.</li><li>اضغط <b>أصدر رقم الطلب</b>.</li><li>أرسل الطلب برسالة جاهزة على <b>الواتساب</b>، ونسخة على <b>الإيميل</b>.</li></ol>
     </div>
     <div id="o-step2" hidden>
       <span class="o-ok">✓</span>
       <h3>تم تجهيز طلبك</h3>
-      <p class="o-hint">رقم طلبك: <b id="o-num" dir="ltr"></b>. أرسله لي الحين عشان أبدأ.</p>
+      <p class="o-hint">رقم طلبك: <b id="o-num" dir="ltr"></b>. احفظه، وأرسل الطلب الحين عشان أبدأ.</p>
+      <ol class="o-steps"><li>اضغط <b>أرسل على الواتساب</b>، والرسالة جاهزة. اضغط إرسال بس.</li><li>واضغط <b>أرسل بالإيميل</b> عشان توصلني نسخة ثانية.</li></ol>
       <pre id="o-sum" dir="rtl"></pre>
       <div class="o-actions">
         <a id="o-wa" class="btn o-wa" target="_blank" rel="noopener" hidden>أرسل على الواتساب</a>
@@ -815,6 +819,23 @@ if(matchMedia('(hover:hover) and (min-width:761px)').matches){panels.addEventLis
   const dlg=$('order'),sel=$('o-svc');
   const SVCS=[...new Set([...document.querySelectorAll('[data-order]')].map(b=>b.dataset.order).filter(s=>s!=='مشروع جديد')),'خدمة أخرى'];
   sel.innerHTML=SVCS.map(s=>`<option>${s}</option>`).join('');
+  const MSG={
+    'صفحة هبوط':'هلا العز 👋 أبغى صفحة هبوط لمنتجي أو خدمتي، تقنع الزائر ويطلب مباشرة.',
+    'موقع شخصي':'هلا العز 👋 أبغى موقع شخصي يعرّف فيني ويعرض شغلي.',
+    'موقع عيادة أو أخصائي':'هلا العز 👋 أبغى موقع لعيادتي، فيه الخدمات والحجز والتواصل.',
+    'أداة تفاعلية':'هلا العز 👋 أبغى أداة تفاعلية لموقعي، مثل حاسبة أو نموذج.',
+    'تصميم واجهة':'هلا العز 👋 أبغى تصميم واجهة لموقعي أو تطبيقي قبل البرمجة.',
+    'موشن جرافيك':'هلا العز 👋 أبغى فيديو موشن جرافيك يشرح خدمتي أو منتجي.',
+    'تجديد موقعك':'هلا العز 👋 عندي موقع وأبغى أجدده وأحسّنه على الجوال.',
+    'منيو إلكتروني':'هلا العز 👋 أبغى منيو إلكتروني بباركود لمطعمي أو كافيهي.',
+    'صفحة حجز':'هلا العز 👋 أبغى صفحة حجز لصالوني أو محلي، فيها الخدمات والأسعار.',
+    'كتالوج منتجات':'هلا العز 👋 أبغى كتالوج لمنتجاتي، والطلبات توصلني على الواتساب.',
+    'بروفايل شركة':'هلا العز 👋 أبغى موقع تعريفي لشركتنا.',
+    'رابط البايو':'هلا العز 👋 أبغى صفحة رابط بايو تجمع كل حساباتي.',
+    'بطاقة أعمال رقمية':'هلا العز 👋 أبغى بطاقة أعمال رقمية برابط وباركود.',
+    'صفحة عرض أو مناسبة':'هلا العز 👋 أبغى صفحة لعرض أو افتتاح أو مناسبة.',
+    'صفحة طلبات':'هلا العز 👋 أبغى صفحة طلبات لمطعمي، والطلب يوصلني على الواتساب.'
+  };
   let txt='';
   function open(svc){
     $('o-step1').hidden=false;$('o-step2').hidden=true;$('o-err').hidden=true;
@@ -833,7 +854,7 @@ if(matchMedia('(hover:hover) and (min-width:761px)').matches){panels.addEventLis
     if(!name||!phone){$('o-err').hidden=false;return;}
     const d=new Date(),pad=n=>String(n).padStart(2,'0');
     const num='AM-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.floor(1000+Math.random()*9000);
-    txt=`طلب جديد من موقع Alizz Manni\nرقم الطلب: ${num}\nالخدمة: ${sel.value}\nالاسم: ${name}\nالجوال: ${phone}\nالنشاط: ${$('o-biz').value.trim()||'—'}\nالتفاصيل: ${$('o-det').value.trim()||'—'}`;
+    txt=`${MSG[sel.value]||'هلا العز 👋 عندي مشروع وأبغى أطلب منك.'}\n\nطلب جديد من موقع Alizz Manni\nرقم الطلب: ${num}\nالخدمة: ${sel.value}\nالاسم: ${name}\nالجوال: ${phone}\nالنشاط: ${$('o-biz').value.trim()||'—'}\nالتفاصيل: ${$('o-det').value.trim()||'—'}`;
     $('o-num').textContent=num;$('o-sum').textContent=txt;
     const wa=$('o-wa');if(WA_NUMBER){wa.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(txt);wa.hidden=false;}else wa.hidden=true;
     $('o-mail').href='mailto:alizzmanni.dev@gmail.com?subject='+encodeURIComponent('طلب '+num+' - '+sel.value)+'&body='+encodeURIComponent(txt);
