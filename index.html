@@ -342,11 +342,11 @@ dialog#order{border:3px solid var(--ink);border-radius:26px;padding:0;width:min(
 dialog#order::backdrop{background:rgba(30,27,75,.45);backdrop-filter:blur(4px)}
 #o-form{padding:28px 26px 24px;position:relative;display:block}
 #o-form label{display:grid;gap:6px;font-family:var(--f-display);font-weight:600;font-size:.95rem;margin-top:12px}
-#o-form input,#o-form select,#o-form textarea{font:inherit;font-family:var(--f-body);font-weight:500;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+#o-form input,#o-form select,#o-form textarea{text-align:right;font:inherit;font-family:var(--f-body);font-weight:500;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
 #o-form input:focus,#o-form select:focus,#o-form textarea:focus{outline:none;background:#fff;box-shadow:3px 3px 0 var(--blue)}
 .o-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:480px){.o-row{grid-template-columns:1fr}}
-.o-x{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:var(--white);cursor:pointer;font-weight:700}
+.o-x{position:absolute;top:14px;left:14px;right:auto;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:var(--white);cursor:pointer;font-weight:700}
 .o-tag{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--sun);border:2px solid var(--ink)}
 #o-form h3{font-size:1.7rem;margin:10px 0 4px}
 .o-hint{color:var(--soft);margin:0;font-size:.95rem}
@@ -682,7 +682,7 @@ footer{padding-block:40px 28px;overflow:hidden}
 </footer>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<dialog id="order" aria-labelledby="o-title">
+<dialog id="order" dir="rtl" lang="ar" aria-labelledby="o-title">
   <form id="o-form" method="dialog" novalidate>
     <button type="button" class="o-x" data-close aria-label="إغلاق">✕</button>
     <div id="o-step1">
@@ -691,7 +691,7 @@ footer{padding-block:40px 28px;overflow:hidden}
       <p class="o-hint">عبّي بياناتك، ويطلع لك رقم طلب ترسله لي على الواتساب أو الإيميل.</p>
       <label>الخدمة<select id="o-svc" name="svc"></select></label>
       <div class="o-row"><label>اسمك<input id="o-name" name="name" required autocomplete="name" placeholder="مثلاً: محمد"></label>
-      <label>رقم جوالك<input id="o-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr"></label></div>
+      <label>رقم جوالك<input id="o-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:left"></label></div>
       <label>اسم نشاطك أو مشروعك<input id="o-biz" name="biz" placeholder="مثلاً: قهوة البيت"></label>
       <label>وش تحتاج بالضبط؟<textarea id="o-det" name="det" rows="3" placeholder="اكتب فكرتك في سطرين: الصفحات، الألوان، أي مثال يعجبك..."></textarea></label>
       <p class="o-err" id="o-err" hidden>اكتب اسمك ورقم جوالك عشان أقدر أتواصل معك.</p>
@@ -701,7 +701,7 @@ footer{padding-block:40px 28px;overflow:hidden}
       <span class="o-ok">✓</span>
       <h3>تم تجهيز طلبك</h3>
       <p class="o-hint">رقم طلبك: <b id="o-num" dir="ltr"></b>. أرسله لي الحين عشان أبدأ.</p>
-      <pre id="o-sum"></pre>
+      <pre id="o-sum" dir="rtl"></pre>
       <div class="o-actions">
         <a id="o-wa" class="btn o-wa" target="_blank" rel="noopener" hidden>أرسل على الواتساب</a>
         <a id="o-mail" class="btn blue">أرسل بالإيميل</a>
