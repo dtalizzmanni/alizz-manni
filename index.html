@@ -214,7 +214,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 @media (max-width:480px){.ar-name h1{-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--sun)}.c-win{width:170px}.c-phone{width:130px;right:22%}}
 
 /* service panels (expanding) */
-.panels{display:flex;gap:12px;height:600px}
+.panels{display:flex;gap:12px;height:660px}
 .panel{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:26px;background:var(--c);box-shadow:5px 5px 0 var(--ink);overflow:hidden;position:relative;transition:flex .55s cubic-bezier(.3,.9,.3,1);cursor:pointer}
 .panel.open{flex:5.5;cursor:default}
 .ptab{all:unset;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0;cursor:pointer}
@@ -227,8 +227,8 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pbody .big{font-size:3rem;line-height:1}
 .pbody h3{font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.4}
 .pbody .lede2{font-size:.95rem}
-.pbody ul{grid-template-columns:1fr 1fr;gap:6px 14px}
-.pbody li{font-size:1rem;font-weight:500;color:var(--ink)}
+.pbody ul{grid-template-columns:1fr;gap:6px}
+.pbody li{font-size:1rem;font-weight:500;color:var(--ink);line-height:1.5}
 .pbody p{font-size:1.05rem;font-weight:500;color:var(--ink);line-height:1.8}
 .ptime{font-size:.85rem;color:var(--soft);font-weight:500}
 @media (max-width:980px){.pbody ul{grid-template-columns:1fr}}
@@ -236,7 +236,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pbody ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
 .pbody li{display:flex;gap:10px;align-items:center}
 .pbody li i{flex:none;width:24px;height:24px;border-radius:8px;background:var(--white);border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700}
-.pcols{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;flex:1;min-height:0}
+.pcols{display:grid;grid-template-columns:1.5fr .7fr;gap:22px;align-items:center;flex:1;min-height:0}
 .pcols>*{min-width:0}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);padding-top:12px}
 .price{font-family:var(--f-display);font-weight:600}
