@@ -18,7 +18,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Instrument+Serif:ital@1&family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Rubik:wght@500&family=Amiri:wght@700&family=Lalezar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Marhey:wght@700&family=Instrument+Serif:ital@1&family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Rubik:wght@500&family=Amiri:wght@700&family=Lalezar&display=swap">
 <style>
 /* Layout: bright playground. Sticker-filled hero with a rotating word + tilted live browser mock,
    a sunny marquee, a colorful card deck, a bento "why me" grid with small illustrations, projects in tilting frames,
@@ -43,7 +43,7 @@ html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 button{font-family:inherit;color:inherit}
-h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;text-wrap:balance;line-height:1.15}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;text-wrap:balance;line-height:1.4}
 .wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
 
@@ -75,7 +75,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .hello{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:2.5px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:500;font-size:.95rem}
 .hello .wave{display:inline-block;font-size:1.3rem;animation:wave 2.2s ease-in-out infinite;transform-origin:70% 70%}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}}
-h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-top:22px}
+h1,.h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-top:22px}
 .rot{display:inline-block;position:relative;color:var(--blue);width:6.4em;white-space:nowrap;text-align:start}
 #rot{position:relative;display:inline-block}
 #rot::after{content:"";position:absolute;inset:auto 0 .02em 0;height:.28em;background:var(--sun);z-index:-1;border-radius:6px;transform:skewX(-8deg)}
@@ -170,29 +170,51 @@ section{padding-block:96px}
   .pc{--r:0deg!important;--y:0px!important;margin-inline:0;width:150px;scroll-snap-align:center}}
 canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
-/* intro: big name with a collage between the lines */
-.intro{padding-block:118px 10px;overflow:hidden}
-.intro-stage{position:relative;display:grid;min-height:clamp(300px,52vw,640px);align-content:center}
-.w1,.w2{position:relative;line-height:.82;white-space:nowrap;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.w1{justify-self:start;z-index:1;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(5.4rem,23vw,18rem);color:var(--coral)}
-.w1 em{font-style:italic}
-.w2{justify-self:end;z-index:3;margin-top:-.06em;font-family:var(--f-display);font-weight:800;font-size:clamp(4.6rem,19vw,15rem);color:var(--blue);letter-spacing:-.02em;animation-delay:.12s}
+/* intro: Arabic name as the hero */
+.intro{padding-block:120px 20px;overflow:hidden}
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;min-height:clamp(420px,46vw,600px)}
+.intro-grid>*{min-width:0}
+.ar-name{position:relative;display:block;width:max-content;max-width:100%}
+.ar-name h1{font-family:"Marhey","Alexandria",sans-serif;font-weight:700;font-size:clamp(8.5rem,34vw,18rem);line-height:1.05;color:var(--blue);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:10px 10px 0 var(--sun),10px 10px 0 var(--ink);letter-spacing:0;margin:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.sig{position:relative;display:block;width:max-content;margin:-.35em 0 0 auto;margin-inline-start:auto;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(2rem,5.4vw,4.4rem);color:var(--coral);transform:rotate(-8deg);white-space:nowrap;direction:ltr;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.sig::after{content:"";position:absolute;inset:auto -4% -4px -4%;height:5px;border-radius:9px;background:var(--coral);opacity:.35}
+.intro-sub{font-family:var(--f-display);font-weight:600;font-size:clamp(1.2rem,2.4vw,1.6rem);margin:26px 0 18px}
+.chips-row{display:flex;flex-wrap:wrap;gap:10px}
+.chips-row span{font-weight:600;padding:6px 16px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--c)}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.collage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
-.c-phone{width:clamp(110px,17vw,200px);aspect-ratio:9/16;max-width:100%;border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);transform:rotate(-7deg);background:#eaf1fb;animation:pop .8s .35s cubic-bezier(.3,1.5,.5,1) both}
+.sig{transform:rotate(-8deg)}
+@keyframes rise2{from{opacity:0}to{opacity:1}}
+.sig{animation-name:rise2}
+.collage{position:relative;height:clamp(340px,36vw,480px)}
+.c-phone{position:absolute;inset:6% 26% auto auto;width:clamp(150px,15vw,210px);aspect-ratio:9/16;border:3px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(-6deg);background:#eaf1fb;animation:pop .8s .3s cubic-bezier(.3,1.5,.5,1) both}
 .c-phone img{width:100%;height:100%;object-fit:cover;display:block}
-.c-card{position:absolute;width:clamp(52px,7vw,84px);aspect-ratio:1;border:3px solid var(--ink);border-radius:18px;display:grid;place-items:center;font-size:clamp(1.4rem,3vw,2.4rem);box-shadow:4px 4px 0 var(--ink);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
-.c-a{background:var(--sun);transform:translate(-120%,-90%) rotate(-12deg);animation-delay:.5s}
-.c-b{background:var(--mint);transform:translate(130%,-20%) rotate(10deg);animation-delay:.6s}
-.c-c{background:var(--pink);transform:translate(-100%,120%) rotate(8deg);animation-delay:.7s}
+.c-win{position:absolute;bottom:4%;left:0;width:clamp(190px,20vw,270px);border:3px solid var(--ink);border-radius:18px;background:var(--white);box-shadow:8px 8px 0 var(--ink);transform:rotate(5deg);overflow:hidden;animation:pop .8s .45s cubic-bezier(.3,1.5,.5,1) both}
+.c-win .tb{display:flex;gap:5px;padding:7px 10px;border-bottom:3px solid var(--ink)}
+.c-win .tb i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.c-win .tb i:nth-child(1){background:var(--coral)}.c-win .tb i:nth-child(2){background:var(--sun)}.c-win .tb i:nth-child(3){background:var(--mint)}
+.c-win .bd{padding:12px 14px;display:grid;gap:7px}
+.c-win .bd b{font-family:var(--f-display);font-size:1.05rem}
+.c-win .bd s{display:block;height:7px;border-radius:4px;background:var(--ink);opacity:.14}
+.c-win .bd u{justify-self:start;text-decoration:none;font-size:.78rem;font-weight:600;background:var(--blue);color:#fff;border-radius:999px;padding:2px 12px}
+.c-card{position:absolute;width:clamp(56px,6vw,78px);aspect-ratio:1;border:3px solid var(--ink);border-radius:18px;display:grid;place-items:center;font-size:clamp(1.5rem,2.6vw,2.2rem);box-shadow:4px 4px 0 var(--ink);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.c-a{background:var(--sun);top:0;left:18%;transform:rotate(-12deg);animation-delay:.55s}
+.c-b{background:var(--mint);top:46%;right:2%;transform:rotate(10deg);animation-delay:.65s}
+.c-c{background:var(--pink);bottom:0;right:34%;transform:rotate(-6deg);animation-delay:.75s}
+.stamp{position:absolute;top:30%;left:4%;width:clamp(96px,10vw,130px);aspect-ratio:1;animation:pop .7s .8s both}
+.stamp svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp text{font-family:var(--f-display);font-weight:700;font-size:11px;fill:var(--ink);letter-spacing:.06em}
+.stamp b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
-@media (max-width:600px){.c-phone{width:92px;border-radius:18px}.c-card{width:44px;border-radius:12px}.intro-stage{min-height:250px}}
-.intro-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2.5px solid var(--ink);margin-top:18px;padding-top:14px;font-family:var(--f-display);font-weight:600}
+.intro-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2.5px solid var(--ink);margin-top:26px;padding-top:14px;font-family:var(--f-display);font-weight:600}
 .intro-foot p{margin:0}
 .intro-foot .loc{color:var(--soft);font-weight:500}
+.loading .ar-name h1,.loading .sig,.loading .c-phone,.loading .c-win,.loading .c-card,.loading .stamp{animation-play-state:paused}
+@media (max-width:900px){.intro-grid{grid-template-columns:1fr;min-height:0}.collage{height:330px;max-width:420px;width:100%;margin-inline:auto}.intro{padding-top:100px}}
+@media (max-width:480px){.ar-name h1{-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--sun)}.c-win{width:170px}.c-phone{width:130px;right:22%}}
 
 /* service panels (expanding) */
-.panels{display:flex;gap:12px;height:500px}
+.panels{display:flex;gap:12px;height:600px}
 .panel{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:26px;background:var(--c);box-shadow:5px 5px 0 var(--ink);overflow:hidden;position:relative;transition:flex .55s cubic-bezier(.3,.9,.3,1);cursor:pointer}
 .panel.open{flex:5.5;cursor:default}
 .ptab{all:unset;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0;cursor:pointer}
@@ -203,7 +225,12 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pbody{position:absolute;inset:0;padding:30px 32px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2))}
 .panel.open .pbody{opacity:1;transform:none;pointer-events:auto;transition-delay:.18s}
 .pbody .big{font-size:3rem;line-height:1}
-.pbody h3{font-size:2rem}
+.pbody h3{font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.4}
+.pbody .lede2{font-size:.95rem}
+.pbody ul{grid-template-columns:1fr 1fr;gap:6px 14px}
+.pbody li{font-size:.92rem}
+.ptime{font-size:.85rem;color:var(--soft);font-weight:500}
+@media (max-width:980px){.pbody ul{grid-template-columns:1fr}}
 .pbody p{margin:0;max-width:44ch}
 .pbody ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
 .pbody li{display:flex;gap:10px;align-items:center}
@@ -321,7 +348,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 #loader b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(5rem,18vw,12rem);line-height:.9}
 #loader span{font-family:"Instrument Serif",serif;font-size:clamp(2rem,6vw,4rem);color:var(--sun);margin-inline-start:6px;margin-bottom:.3em}
 #loader.done{opacity:0;visibility:hidden}
-.loading .w1,.loading .w2,.loading .c-phone,.loading .c-card{animation-play-state:paused}
+
 
 /* calm black band (ORA touch) */
 .night{background:#0f0d17;color:#f3f1fb;margin-block:40px;position:relative}
@@ -401,17 +428,22 @@ footer{padding-block:40px 28px;overflow:hidden}
 
 <section class="intro" id="top" aria-label="العز، مصمم مواقع عربية وموشن جرافيك">
   <div class="wrap">
-    <div class="intro-stage" dir="ltr" aria-hidden="true">
-      <span class="w1"><em>Alizz</em></span>
-      <div class="collage">
-        <div class="c-phone"><img src="assets/basmatak-poster.png" alt=""></div>
-        <span class="c-card c-a">🎬</span><span class="c-card c-b">💻</span><span class="c-card c-c">✨</span>
+    <div class="intro-grid">
+      <div>
+        <div class="ar-name"><h1>العز</h1><span class="sig" aria-hidden="true">Alizz Manni</span></div>
+        <p class="intro-sub">أصمم مواقع عربية وموشن جرافيك، بألوان تفرّح وتفاصيل تقنع.</p>
+        <div class="chips-row" aria-label="أبرز الخدمات"><span style="--c:var(--sun)">🌐 مواقع عربية</span><span style="--c:var(--mint)">🚀 صفحات هبوط</span><span style="--c:var(--pink)">🎬 موشن جرافيك</span><span style="--c:var(--lilac)">🥗 مواقع عيادات</span></div>
       </div>
-      <span class="w2">MANNI</span>
+      <div class="collage" aria-hidden="true">
+        <div class="c-phone"><img src="assets/basmatak-poster.png" alt=""></div>
+        <div class="c-win"><div class="tb"><i></i><i></i><i></i></div><div class="bd"><b>قهوة البيت ☕</b><s></s><s style="width:70%"></s><u>شوف المنيو</u></div></div>
+        <span class="c-card c-a">🎬</span><span class="c-card c-b">💻</span><span class="c-card c-c">✨</span>
+        <div class="stamp"><svg viewBox="0 0 120 120"><defs><path id="st" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="58" fill="#fff" stroke="#1e1b4b" stroke-width="3"/><text><textPath href="#st">مواقع ✦ موشن ✦ هبوط ✦ عيادات ✦</textPath></text></svg><b>✦</b></div>
+      </div>
     </div>
     <div class="intro-foot">
-      <p>العز · مصمم مواقع عربية وموشن جرافيك</p>
-      <p class="loc">من السعودية 🇸🇦 · متاح لمشاريع جديدة</p>
+      <p>العز · Alizz Manni</p>
+      <p class="loc">السعودية · متاح لمشاريع جديدة</p>
     </div>
   </div>
 </section>
@@ -427,7 +459,7 @@ footer{padding-block:40px 28px;overflow:hidden}
   <div class="wrap">
     <div class="hero-copy">
       <span class="hello"><span class="wave">👋</span>هلا، أنا العز. مصمم مواقع عربية</span>
-      <h1>أصمم لك <span class="rot"><span id="rot">صفحة هبوط</span><span class="caret" aria-hidden="true"></span></span><br>تفرّح عملاءك</h1>
+      <h2 class="h1">أصمم لك <span class="rot"><span id="rot">صفحة هبوط</span><span class="caret" aria-hidden="true"></span></span><br>تفرّح عملاءك</h2>
       <p class="lede">مواقع ملوّنة وسريعة، تشتغل على الجوال قبل الكمبيوتر، ومكتوبة بالعربي من اليمين لليسار صح.</p>
       <div class="ctas">
         <a class="btn blue" href="#contact">ابدأ مشروعك</a>
@@ -648,26 +680,26 @@ if(WA_NUMBER){const a=$('wa');a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeU
 
 // ---------- services ----------
 const CARDS=[
-  {e:'🚀',c:'#ffc93c',t:'صفحة هبوط',p:'750',d:'صفحة وحدة مركّزة لمنتجك أو خدمتك أو إطلاقك الجديد، هدفها إن الزائر يضغط الزر.',l:['عنوان واضح وزر واحد','مبنية للجوال أول','تسليم خلال 7 أيام'],
+  {e:'🚀',c:'#ffc93c',t:'صفحة هبوط',p:'750',d:'صفحة وحدة مركّزة لمنتجك أو خدمتك أو إطلاقك الجديد، هدفها إن الزائر يضغط الزر.',tm:'5 إلى 7 أيام',l:['عنوان واضح وزر واحد','مبنية للجوال أول','نموذج طلب أو زر واتساب','قسم مميزات وآراء','ربط مع سناب وتيك توك','تعديلين بعد التسليم'],
    x:'<div class="ex-web"><i></i><b>عطور ليالي</b><s></s><s class="s2"></s><u>اطلب الحين</u></div>'},
-  {e:'🙋‍♂️',c:'#c9b8ff',t:'موقع شخصي',p:'1,200',d:'موقع يعرّف فيك ويعرض شغلك وخبرتك، تحطه في البايو وتعطيه لأي عميل.',l:['هوية بصرية خاصة فيك','قسم للأعمال والخدمات','ربط مع حساباتك'],
+  {e:'🙋‍♂️',c:'#c9b8ff',t:'موقع شخصي',p:'1,200',d:'موقع يعرّف فيك ويعرض شغلك وخبرتك، تحطه في البايو وتعطيه لأي عميل.',tm:'7 إلى 10 أيام',l:['هوية بصرية خاصة فيك','نبذة عنك ومهاراتك','معرض أعمال وخدمات','روابط حساباتك','رابط باسمك','تعديلين بعد التسليم'],
    x:'<div class="ex-prof"><span class="av">س</span><b>سارة · مصورة</b><div class="g"><i></i><i></i><i></i></div></div>'},
-  {e:'🥗',c:'#2ec4b6',t:'موقع عيادة أو أخصائي',p:'2,500',d:'تخصصي. موقع للعيادات وأخصائيين التغذية والمدربين، يطمّن المراجع ويوصله للحجز.',l:['صفحات الخدمات والحجز','زر واتساب وموقع العيادة','محتوى صحي صحيح'],
+  {e:'🥗',c:'#2ec4b6',t:'موقع عيادة أو أخصائي',p:'2,500',d:'تخصصي. موقع للعيادات وأخصائيين التغذية والمدربين، يطمّن المراجع ويوصله للحجز.',tm:'10 إلى 14 يوم',l:['صفحات الخدمات والحجز','زر واتساب وموقع العيادة','فريق العيادة ومؤهلاتهم','محتوى صحي دقيق','أداة تفاعلية للمراجع','شهر متابعة بعد الإطلاق'],
    x:'<div class="ex-img"><img src="assets/basmatak-poster.png" alt=""><em>مثال حقيقي: بصمتك</em></div>'},
-  {e:'🧮',c:'#ff9fcf',t:'أداة تفاعلية',p:'900',d:'أدوات صغيرة داخل موقعك، مثل حاسبة سعرات أو حاسبة أسعار، أبنيها بمساعدة الذكاء الاصطناعي.',l:['حاسبات ونماذج','تشتغل بدون تسجيل','تخلي الزائر يطوّل في موقعك'],
+  {e:'🧮',c:'#ff9fcf',t:'أداة تفاعلية',p:'900',d:'أدوات صغيرة داخل موقعك، مثل حاسبة سعرات أو حاسبة أسعار، أبنيها بمساعدة الذكاء الاصطناعي.',tm:'5 إلى 10 أيام',l:['حاسبات سعرات أو أسعار','نماذج حجز وطلب','اختبارات تفاعلية','تشتغل بدون تسجيل','نتيجة فورية للزائر','تنضاف لأي موقع'],
    x:'<div class="ex-calc"><b>احتياجك اليومي</b><span>الوزن <i>72 كجم</i></span><span>النشاط <i>متوسط</i></span><strong>2,150 سعرة</strong></div>'},
-  {e:'🎨',c:'#ff6f61',t:'تصميم واجهة',p:'600',d:'أرتّب الألوان والخطوط والمساحات قبل البرمجة، عشان الفكرة تكون واضحة من البداية.',l:['لوحة ألوان وخطوط','تصميم الجوال والكمبيوتر','نسخة تشوفها قبل التنفيذ'],
+  {e:'🎨',c:'#ff6f61',t:'تصميم واجهة',p:'600',d:'أرتّب الألوان والخطوط والمساحات قبل البرمجة، عشان الفكرة تكون واضحة من البداية.',tm:'3 إلى 7 أيام',l:['لوحة ألوان وخطوط','تصميم الجوال والكمبيوتر','أيقونات وعناصر موحّدة','نسخة تشوفها قبل التنفيذ','ملف جاهز للمبرمج','جولتين تعديل'],
    x:'<div class="ex-ui"><div class="sw"><i style="background:#4361ee"></i><i style="background:#ffc93c"></i><i style="background:#ff6f61"></i><i style="background:#2ec4b6"></i></div><b>Aa أبجد</b></div>'},
-  {e:'🎬',c:'#ffb27d',t:'موشن جرافيك',p:'700',u:'لفيديو 30 ثانية',d:'فيديو قصير متحرك يشرح خدمتك أو موقعك، بتعليق صوتي عربي وترجمة، جاهز لتيك توك وإكس وسناب.',l:['تعليق صوتي عربي وترجمة','بنفس ألوان وهوية مشروعك','دقيقة كاملة تبدأ من 1,200 ريال'],
+  {e:'🎬',c:'#ffb27d',t:'موشن جرافيك',p:'700',u:'لفيديو 30 ثانية',d:'فيديو قصير متحرك يشرح خدمتك أو موقعك، بتعليق صوتي عربي وترجمة، جاهز لتيك توك وإكس وسناب.',tm:'5 إلى 10 أيام',l:['سيناريو قصير مكتوب لك','تعليق صوتي عربي','ترجمة على الشاشة','بنفس ألوان مشروعك','عمودي للسوشال أو أفقي','الدقيقة تبدأ من 1,200 ريال'],
    x:'<div class="ex-img ex-phone"><img src="assets/basmatak-poster.png" alt=""><em>▶ فيلم بصمتك</em></div>'},
-  {e:'🛠️',c:'#7c9bff',t:'تجديد موقعك',p:'500',d:'عندك موقع شكله قديم أو ما يشتغل زين على الجوال؟ أراجعه وأعيد ترتيبه.',l:['مراجعة سريعة للمشاكل','إصلاح العرض على الجوال','تحسين النصوص والأزرار'],
+  {e:'🛠️',c:'#7c9bff',t:'تجديد موقعك',p:'500',d:'عندك موقع شكله قديم أو ما يشتغل زين على الجوال؟ أراجعه وأعيد ترتيبه.',tm:'3 إلى 7 أيام',l:['مراجعة شاملة للمشاكل','إصلاح العرض على الجوال','تحسين النصوص والأزرار','تسريع التحميل','ألوان وخطوط أحدث','تقرير قبل وبعد'],
    x:'<div class="ex-ba"><div class="b4"><s></s><s></s><s></s><em>قبل</em></div><div class="af"><i></i><u></u><em>بعد</em></div></div>'}
 ];
 const panels=$('panels');
 panels.innerHTML=CARDS.map((c,i)=>`<div class="panel" role="listitem" style="--c:${c.c}" data-i="${i}">
   <button type="button" class="ptab" aria-expanded="${i===0}" aria-controls="pb${i}"><span class="emo">${c.e}</span><span class="pt">${c.t}</span></button>
   <div class="pbody" id="pb${i}"><div class="pcols"><div class="ptext"><span class="big">${c.e}</span><h3>${c.t}</h3><p>${c.d}</p><ul>${c.l.map(x=>`<li><i>✓</i><span>${x}</span></li>`).join('')}</ul></div><div class="pex" aria-hidden="true">${c.x}</div></div>
-    <div class="pfoot"><span class="price">يبدأ من <b>${c.p}</b> ريال${c.u?` <small>${c.u}</small>`:''}</span><a class="btn sm" href="#contact">اطلب ${c.t}</a></div></div>
+    <div class="pfoot"><span class="price">يبدأ من <b>${c.p}</b> ريال${c.u?` <small>${c.u}</small>`:''} <span class="ptime">· التسليم ${c.tm}</span></span><a class="btn sm" href="#contact">اطلب ${c.t}</a></div></div>
 </div>`).join('');
 function openPanel(i){[...panels.children].forEach(p=>{const on=+p.dataset.i===i;p.classList.toggle('open',on);p.querySelector('.ptab').setAttribute('aria-expanded',String(on));});}
 openPanel(0);
