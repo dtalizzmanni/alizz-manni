@@ -331,10 +331,32 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .bz b{font-family:var(--f-display);font-size:1.15rem;margin-top:8px}
 .bz small{color:#45435e;font-weight:600;font-size:.9rem}
 .bz p{margin:6px 0 10px;font-size:1rem;font-weight:500;color:var(--ink);line-height:1.75;flex:1}
+.bz-btn{margin-top:10px;align-self:flex-start}
 .bz-p{font-family:var(--f-display);font-weight:600;font-size:.95rem;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding-top:8px}
 .bz-p b{font-size:1.25rem;margin:0}
 @media (max-width:1000px){.biz-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.biz-grid{grid-template-columns:1fr}}
+
+/* order popup */
+dialog#order{border:3px solid var(--ink);border-radius:26px;padding:0;width:min(560px,calc(100% - 28px));max-height:calc(100% - 28px);box-shadow:10px 10px 0 var(--ink);background:var(--white);color:var(--ink)}
+dialog#order::backdrop{background:rgba(30,27,75,.45);backdrop-filter:blur(4px)}
+#o-form{padding:28px 26px 24px;position:relative;display:block}
+#o-form label{display:grid;gap:6px;font-family:var(--f-display);font-weight:600;font-size:.95rem;margin-top:12px}
+#o-form input,#o-form select,#o-form textarea{font:inherit;font-family:var(--f-body);font-weight:500;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+#o-form input:focus,#o-form select:focus,#o-form textarea:focus{outline:none;background:#fff;box-shadow:3px 3px 0 var(--blue)}
+.o-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.o-row{grid-template-columns:1fr}}
+.o-x{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:var(--white);cursor:pointer;font-weight:700}
+.o-tag{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 12px;border-radius:999px;background:var(--sun);border:2px solid var(--ink)}
+#o-form h3{font-size:1.7rem;margin:10px 0 4px}
+.o-hint{color:var(--soft);margin:0;font-size:.95rem}
+.o-hint.small{font-size:.85rem;margin-top:12px}
+.o-err{color:#c0392b;font-weight:600;margin:10px 0 0}
+.o-go{margin-top:18px;width:100%}
+.o-ok{width:56px;height:56px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:grid;place-items:center;font-size:1.6rem;font-weight:800}
+#o-sum{white-space:pre-wrap;font-family:var(--f-body);background:var(--paper);border:2px dashed var(--ink);border-radius:14px;padding:12px 14px;font-size:.92rem;margin:14px 0;max-height:220px;overflow:auto}
+.o-actions{display:flex;flex-wrap:wrap;gap:10px}
+.o-wa{background:#25d366;color:#fff}
 
 /* floating whatsapp */
 #wa{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:calc(20px + env(safe-area-inset-left,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s}
@@ -492,7 +514,7 @@ footer{padding-block:40px 28px;overflow:hidden}
       <h2 class="h1">أصمم لك <span class="rot"><span id="rot">صفحة هبوط</span><span class="caret" aria-hidden="true"></span></span><br>تفرّح عملاءك</h2>
       <p class="lede">مواقع ملوّنة وسريعة، تشتغل على الجوال قبل الكمبيوتر، ومكتوبة بالعربي من اليمين لليسار صح.</p>
       <div class="ctas">
-        <a class="btn blue" href="#contact">ابدأ مشروعك</a>
+        <button type="button" class="btn blue" data-order="مشروع جديد">ابدأ مشروعك</button>
         <a class="btn" href="#work">شوف أعمالي</a>
       </div>
     </div>
@@ -535,14 +557,14 @@ footer{padding-block:40px 28px;overflow:hidden}
     <div class="biz">
       <div class="biz-head"><h3>حلول جاهزة لكل نشاط</h3><p>أشياء بسيطة وسريعة، تطلع لنشاطك حضور يرتّب شغلك ويجيب لك زباين.</p></div>
       <div class="biz-grid">
-        <article class="bz" style="--c:var(--sun)"><span class="bz-e">☕</span><b>منيو إلكتروني</b><small>للكافيهات والمطاعم</small><p>منيو بالصور والأسعار يفتح من باركود على الطاولة. بدون اشتراك شهري، وتحديث الأسعار برسالة.</p><span class="bz-p">يبدأ من <b>350</b> ريال</span></article>
-        <article class="bz" style="--c:var(--pink)"><span class="bz-e">💇‍♀️</span><b>صفحة حجز</b><small>للصالونات والمشاغل والحلاقين</small><p>خدماتك وأسعارك وزر حجز على الواتساب، بدون اتصالات كثيرة.</p><span class="bz-p">يبدأ من <b>600</b> ريال</span></article>
-        <article class="bz" style="--c:var(--mint)"><span class="bz-e">🛍️</span><b>كتالوج منتجات</b><small>للمحلات والأسر المنتجة</small><p>منتجاتك بالصور، والعميل يطلب برسالة واتساب جاهزة.</p><span class="bz-p">يبدأ من <b>700</b> ريال</span></article>
-        <article class="bz" style="--c:var(--lilac)"><span class="bz-e">🏢</span><b>بروفايل شركة</b><small>للشركات والمؤسسات</small><p>موقع تعريفي مرتب: من نحن، خدماتنا، أعمالنا، وتواصل.</p><span class="bz-p">يبدأ من <b>1,800</b> ريال</span></article>
-        <article class="bz" style="--c:#7c9bff"><span class="bz-e">🔗</span><b>رابط البايو</b><small>لأصحاب الحسابات والمؤثرين</small><p>صفحة وحدة بكل روابطك بشكل يشبهك، بدل روابط التطبيقات الجاهزة.</p><span class="bz-p">يبدأ من <b>250</b> ريال</span></article>
-        <article class="bz" style="--c:var(--coral)"><span class="bz-e">📇</span><b>بطاقة أعمال رقمية</b><small>للموظفين وأصحاب المهن</small><p>بطاقة برابط وباركود: اسمك وعملك وأرقامك، تحفظ بضغطة.</p><span class="bz-p">يبدأ من <b>200</b> ريال</span></article>
-        <article class="bz" style="--c:#ffb27d"><span class="bz-e">🎉</span><b>صفحة عرض أو مناسبة</b><small>للعروض والافتتاحات والدعوات</small><p>صفحة لعرض خاص أو افتتاح فرع أو دعوة، مع عداد تنازلي.</p><span class="bz-p">يبدأ من <b>300</b> ريال</span></article>
-        <article class="bz" style="--c:var(--sun)"><span class="bz-e">🍔</span><b>صفحة طلبات</b><small>للمطاعم والتوصيل المنزلي</small><p>يختار العميل طلبه، والطلب يوصلك مرتب على الواتساب.</p><span class="bz-p">يبدأ من <b>900</b> ريال</span></article>
+        <article class="bz" style="--c:var(--sun)"><span class="bz-e">☕</span><b>منيو إلكتروني</b><small>للكافيهات والمطاعم</small><p>منيو بالصور والأسعار يفتح من باركود على الطاولة. بدون اشتراك شهري، وتحديث الأسعار برسالة.</p><span class="bz-p">يبدأ من <b>350</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="منيو إلكتروني">اطلب</button></article>
+        <article class="bz" style="--c:var(--pink)"><span class="bz-e">💇‍♀️</span><b>صفحة حجز</b><small>للصالونات والمشاغل والحلاقين</small><p>خدماتك وأسعارك وزر حجز على الواتساب، بدون اتصالات كثيرة.</p><span class="bz-p">يبدأ من <b>600</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة حجز">اطلب</button></article>
+        <article class="bz" style="--c:var(--mint)"><span class="bz-e">🛍️</span><b>كتالوج منتجات</b><small>للمحلات والأسر المنتجة</small><p>منتجاتك بالصور، والعميل يطلب برسالة واتساب جاهزة.</p><span class="bz-p">يبدأ من <b>700</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="كتالوج منتجات">اطلب</button></article>
+        <article class="bz" style="--c:var(--lilac)"><span class="bz-e">🏢</span><b>بروفايل شركة</b><small>للشركات والمؤسسات</small><p>موقع تعريفي مرتب: من نحن، خدماتنا، أعمالنا، وتواصل.</p><span class="bz-p">يبدأ من <b>1,800</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بروفايل شركة">اطلب</button></article>
+        <article class="bz" style="--c:#7c9bff"><span class="bz-e">🔗</span><b>رابط البايو</b><small>لأصحاب الحسابات والمؤثرين</small><p>صفحة وحدة بكل روابطك بشكل يشبهك، بدل روابط التطبيقات الجاهزة.</p><span class="bz-p">يبدأ من <b>250</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="رابط البايو">اطلب</button></article>
+        <article class="bz" style="--c:var(--coral)"><span class="bz-e">📇</span><b>بطاقة أعمال رقمية</b><small>للموظفين وأصحاب المهن</small><p>بطاقة برابط وباركود: اسمك وعملك وأرقامك، تحفظ بضغطة.</p><span class="bz-p">يبدأ من <b>200</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بطاقة أعمال رقمية">اطلب</button></article>
+        <article class="bz" style="--c:#ffb27d"><span class="bz-e">🎉</span><b>صفحة عرض أو مناسبة</b><small>للعروض والافتتاحات والدعوات</small><p>صفحة لعرض خاص أو افتتاح فرع أو دعوة، مع عداد تنازلي.</p><span class="bz-p">يبدأ من <b>300</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة عرض أو مناسبة">اطلب</button></article>
+        <article class="bz" style="--c:var(--sun)"><span class="bz-e">🍔</span><b>صفحة طلبات</b><small>للمطاعم والتوصيل المنزلي</small><p>يختار العميل طلبه، والطلب يوصلك مرتب على الواتساب.</p><span class="bz-p">يبدأ من <b>900</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة طلبات">اطلب</button></article>
       </div>
     </div>
 
@@ -660,6 +682,35 @@ footer{padding-block:40px 28px;overflow:hidden}
 </footer>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<dialog id="order" aria-labelledby="o-title">
+  <form id="o-form" method="dialog" novalidate>
+    <button type="button" class="o-x" data-close aria-label="إغلاق">✕</button>
+    <div id="o-step1">
+      <span class="o-tag">طلب جديد</span>
+      <h3 id="o-title">اطلب <span id="o-svc-t">خدمة</span></h3>
+      <p class="o-hint">عبّي بياناتك، ويطلع لك رقم طلب ترسله لي على الواتساب أو الإيميل.</p>
+      <label>الخدمة<select id="o-svc" name="svc"></select></label>
+      <div class="o-row"><label>اسمك<input id="o-name" name="name" required autocomplete="name" placeholder="مثلاً: محمد"></label>
+      <label>رقم جوالك<input id="o-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr"></label></div>
+      <label>اسم نشاطك أو مشروعك<input id="o-biz" name="biz" placeholder="مثلاً: قهوة البيت"></label>
+      <label>وش تحتاج بالضبط؟<textarea id="o-det" name="det" rows="3" placeholder="اكتب فكرتك في سطرين: الصفحات، الألوان، أي مثال يعجبك..."></textarea></label>
+      <p class="o-err" id="o-err" hidden>اكتب اسمك ورقم جوالك عشان أقدر أتواصل معك.</p>
+      <button type="submit" class="btn blue o-go">أصدر رقم الطلب</button>
+    </div>
+    <div id="o-step2" hidden>
+      <span class="o-ok">✓</span>
+      <h3>تم تجهيز طلبك</h3>
+      <p class="o-hint">رقم طلبك: <b id="o-num" dir="ltr"></b>. أرسله لي الحين عشان أبدأ.</p>
+      <pre id="o-sum"></pre>
+      <div class="o-actions">
+        <a id="o-wa" class="btn o-wa" target="_blank" rel="noopener" hidden>أرسل على الواتساب</a>
+        <a id="o-mail" class="btn blue">أرسل بالإيميل</a>
+        <button type="button" id="o-copy" class="btn">انسخ الطلب</button>
+      </div>
+      <p class="o-hint small">إذا ما انفتح الإيميل، انسخ الطلب وأرسله على <b dir="ltr">alizzmanni.dev@gmail.com</b></p>
+    </div>
+  </form>
+</dialog>
 <div class="bg-motion" aria-hidden="true"><i></i><i></i><i></i><i></i>
   <span class="dd" style="top:12%;right:6%;--d:0s;--r:-10deg"><svg viewBox="0 0 64 64"><path d="M14 24h30v16a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/><path d="M44 28h4a6 6 0 0 1 0 12h-4"/><path d="M24 10c-2 4 2 6 0 10M32 10c-2 4 2 6 0 10"/></svg></span>
   <span class="dd" style="top:34%;left:4%;--d:-6s;--r:12deg"><svg viewBox="0 0 64 64"><circle cx="18" cy="46" r="8"/><circle cx="46" cy="46" r="8"/><path d="M24 40 50 10M40 40 14 10"/></svg></span>
@@ -752,12 +803,47 @@ const panels=$('panels');
 panels.innerHTML=CARDS.map((c,i)=>`<div class="panel" role="listitem" style="--c:${c.c}" data-i="${i}">
   <button type="button" class="ptab" aria-expanded="${i===0}" aria-controls="pb${i}"><span class="emo">${c.e}</span><span class="pt">${c.t}</span></button>
   <div class="pbody" id="pb${i}"><div class="pcols"><div class="ptext"><span class="big">${c.e}</span><h3>${c.t}</h3><p>${c.d}</p><ul>${c.l.map(x=>`<li><i>✓</i><span>${x}</span></li>`).join('')}</ul></div><div class="pex" aria-hidden="true">${c.x}</div></div>
-    <div class="pfoot"><span class="price">يبدأ من <b>${c.p}</b> ريال${c.u?` <small>${c.u}</small>`:''} <span class="ptime">· التسليم ${c.tm}</span></span><a class="btn sm" href="#contact">اطلب ${c.t}</a></div></div>
+    <div class="pfoot"><span class="price">يبدأ من <b>${c.p}</b> ريال${c.u?` <small>${c.u}</small>`:''} <span class="ptime">· التسليم ${c.tm}</span></span><button type="button" class="btn sm" data-order="${c.t}">اطلب ${c.t}</button></div></div>
 </div>`).join('');
 function openPanel(i){[...panels.children].forEach(p=>{const on=+p.dataset.i===i;p.classList.toggle('open',on);p.querySelector('.ptab').setAttribute('aria-expanded',String(on));});}
 openPanel(0);
 panels.addEventListener('click',e=>{const p=e.target.closest('.panel');if(p&&!e.target.closest('a'))openPanel(+p.dataset.i);});
 if(matchMedia('(hover:hover) and (min-width:761px)').matches){panels.addEventListener('mouseover',e=>{const p=e.target.closest('.panel');if(p&&!p.classList.contains('open'))openPanel(+p.dataset.i);});}
+
+// ---------- order popup ----------
+(()=>{
+  const dlg=$('order'),sel=$('o-svc');
+  const SVCS=[...new Set([...document.querySelectorAll('[data-order]')].map(b=>b.dataset.order).filter(s=>s!=='مشروع جديد')),'خدمة أخرى'];
+  sel.innerHTML=SVCS.map(s=>`<option>${s}</option>`).join('');
+  let txt='';
+  function open(svc){
+    $('o-step1').hidden=false;$('o-step2').hidden=true;$('o-err').hidden=true;
+    if(svc&&svc!=='مشروع جديد'){sel.value=svc;}
+    $('o-svc-t').textContent=sel.value;
+    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+    setTimeout(()=>$('o-name').focus(),50);
+  }
+  sel.addEventListener('change',()=>$('o-svc-t').textContent=sel.value);
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b){e.preventDefault();open(b.dataset.order);}
+    if(e.target.closest('[data-close]'))dlg.close();});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  $('o-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=$('o-name').value.trim(),phone=$('o-phone').value.trim();
+    if(!name||!phone){$('o-err').hidden=false;return;}
+    const d=new Date(),pad=n=>String(n).padStart(2,'0');
+    const num='AM-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.floor(1000+Math.random()*9000);
+    txt=`طلب جديد من موقع Alizz Manni\nرقم الطلب: ${num}\nالخدمة: ${sel.value}\nالاسم: ${name}\nالجوال: ${phone}\nالنشاط: ${$('o-biz').value.trim()||'—'}\nالتفاصيل: ${$('o-det').value.trim()||'—'}`;
+    $('o-num').textContent=num;$('o-sum').textContent=txt;
+    const wa=$('o-wa');if(WA_NUMBER){wa.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(txt);wa.hidden=false;}else wa.hidden=true;
+    $('o-mail').href='mailto:alizzmanni.dev@gmail.com?subject='+encodeURIComponent('طلب '+num+' - '+sel.value)+'&body='+encodeURIComponent(txt);
+    try{const k='am-orders',a=JSON.parse(localStorage.getItem(k)||'[]');a.push({num,svc:sel.value,at:d.toISOString()});localStorage.setItem(k,JSON.stringify(a));}catch(_){}
+    $('o-step1').hidden=true;$('o-step2').hidden=false;
+  });
+  $('o-copy').addEventListener('click',e=>{const b=e.currentTarget;
+    const fb=()=>{const r=document.createRange();r.selectNodeContents($('o-sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='اضغط Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='انسخ الطلب',1800);},fb);}catch(_){fb();}});
+})();
 
 // ---------- confetti ----------
 const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],raf=0;
