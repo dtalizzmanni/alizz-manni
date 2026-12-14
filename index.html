@@ -312,6 +312,29 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 @media (max-width:700px){.t-cols{grid-template-columns:1fr}}
 .o-warn{margin:10px 0 0;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:color-mix(in srgb,var(--sun) 35%,var(--white));font-size:.92rem}
 
+/* demo samples */
+.demos{margin-top:56px}
+.demos-head h3{font-size:1.6rem;margin:0 0 6px}
+.demos-head p{color:#a9a5c4;margin:0 0 22px}
+.demo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.smp{min-width:0;display:flex;flex-direction:column;gap:8px}
+.smp h4{margin:6px 0 0;font-size:1.15rem}
+.smp p{margin:0;color:#a9a5c4;font-size:.92rem;flex:1}
+.smp .btn{align-self:flex-start;margin-top:6px}
+.demo-tag{align-self:flex-start;font-size:.78rem;padding:2px 10px;border-radius:999px;border:1.5px dashed rgba(255,255,255,.45);color:#d9d6ef}
+.dm-screen{background:var(--dbg);color:var(--dink);border:2.5px solid #f3f1fb;border-radius:16px;box-shadow:6px 6px 0 var(--dacc);overflow:hidden;aspect-ratio:4/3;display:flex;flex-direction:column;padding:10px 12px;gap:8px;transition:transform .2s}
+.smp:hover .dm-screen{transform:translateY(-4px) rotate(-1deg)}
+.dm-nav{display:flex;align-items:center;gap:6px;font-size:.78rem}
+.dm-nav b{margin-inline-end:auto;color:var(--dacc)}
+.dm-nav i{width:18px;height:5px;border-radius:3px;background:currentColor;opacity:.25}
+.dm-hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.dm-hero strong{font-family:var(--f-display);font-size:1.05rem;line-height:1.3}
+.dm-hero em{font-style:normal;align-self:flex-start;font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--dacc);color:#fff}
+.dm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dm-row s{height:22px;border-radius:6px;background:color-mix(in srgb,var(--dacc) 22%,#fff);text-decoration:none}
+@media (max-width:1000px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.demo-grid{grid-template-columns:1fr}}
+
 /* living background */
 .bg-motion{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bg-motion::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.2px,transparent 1.4px);background-size:26px 26px}
@@ -484,7 +507,7 @@ footer{padding-block:40px 28px;overflow:hidden}
         <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="12" fill="#4361ee" stroke="#1e1b4b" stroke-width="2.5"/><path d="M20 9 30 17 20 31 10 17Z" fill="#ffc93c" stroke="#1e1b4b" stroke-width="2"/><path d="M10 17h20" stroke="#1e1b4b" stroke-width="2"/></svg>
         <bdi>Alizz Manni</bdi>
       </a>
-      <div class="links"><a href="#services">الخدمات</a><a href="#why">ليش أنا</a><a href="#work">أعمالي</a><a href="#process">طريقة الشغل</a></div>
+      <div class="links"><a href="#work">أعمالي</a><a href="#services">الخدمات</a><a href="#why">ليش أنا</a><a href="#process">طريقة الشغل</a></div>
       <a class="btn sm sun" href="#contact">راسلني</a>
     </div>
   </div>
@@ -557,6 +580,49 @@ footer{padding-block:40px 28px;overflow:hidden}
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
+<section id="work" class="night">
+  <div class="wrap">
+    <div class="sec-head"><span class="en-tag" dir="ltr"><em>Selected</em> work</span><h2>من أعمالي</h2><p>مشاريع حقيقية بنيتها ونشرتها للناس.</p></div>
+    <div class="work">
+      <div class="proj film">
+        <div class="phone-frame"><video id="film" src="assets/basmatak-film.mp4" poster="assets/basmatak-poster.png" controls playsinline preload="none"></video></div>
+        <div><span class="kind">موشن جرافيك</span><h3>فيلم بصمتك 🎬</h3><p>فيلم موشن جرافيك عمودي مدته 53 ثانية يعرّف بموقع بصمتك. فيه تعليق صوتي عربي ومؤثرات وترجمة، وخط أزرق واحد يرسم كل فكرة: البصمة تصير قلب، والقلب يصير طبق، والطبق يصير مسار مشي وقائمة فحوصات.</p>
+          <p class="credit">🏥 ضمن مبادرة بصمتك التوعوية مع مستشفى ضمد</p>
+          <div class="specs"><span>1080×1920</span><span>53 ثانية</span><span>تعليق صوتي عربي</span><span>Remotion</span></div></div>
+      </div>
+      <a class="proj p1" href="https://basmatak.basmatak.workers.dev/home" target="_blank" rel="noopener">
+        <div class="frame"><div class="bar"><span class="dots"><i></i><i></i><i></i></span></div><div class="scr scr-basmatak"><span class="pt">بصمتك 🩺</span><span class="ps">موقع توعوي عن السكري</span></div></div>
+        <div><span class="kind">موقع توعوي تفاعلي</span><h3>موقع بصمتك</h3><p>موقع يعرّف بالسكري بأدوات تفاعلية: افحص واعرف وين نتيجتك، والملصق الغذائي بعدسة تشرح كل سطر، واختبر معلوماتك، ومتى تفحصين لسكري الحمل، و12 وصفة مع جداولها الغذائية.</p><p class="credit">🏥 مبادرة توعوية مع مستشفى ضمد</p></div>
+      </a>
+      <a class="proj p2" href="https://claude.ai/artifact/UPq1bRjS3Mvf9RKZi3GNBo" target="_blank" rel="noopener">
+        <div class="frame"><div class="bar"><span class="dots"><i></i><i></i><i></i></span></div><div class="scr"><span class="pt">تقويم التغذية 2027 📅</span><span class="ps">الأيام العالمية للتغذية</span></div></div>
+        <div><span class="kind">تقويم تفاعلي</span><h3>تقويم التغذية 2027</h3><p>كل المناسبات والأيام العالمية للتغذية والصحة في سنة 2027، في تقويم واحد يرجع له أخصائي التغذية وصانع المحتوى.</p></div>
+      </a>
+    </div>
+    <div class="demos">
+      <div class="demos-head"><h3>نماذج تجريبية لأنشطة مختلفة</h3><p>تشوف فيها وش ممكن أسوي لنشاطك. هذي نماذج للتجربة وليست مشاريع عملاء</p></div>
+      <div class="demo-grid">
+        <article class="smp" style="--dbg:#fff1e0;--dink:#3b2414;--dacc:#d4622b">
+          <div class="dm-screen" aria-hidden="true"><div class="dm-nav"><b>مطعم السفرة</b><i></i><i></i></div><div class="dm-hero"><strong>أطباق بيتية تجيك لين بابك</strong><em>اطلب الحين</em></div><div class="dm-row"><s></s><s></s><s></s></div></div>
+          <span class="demo-tag">نموذج تجريبي</span><h4>🍽️ مطعم</h4><p>منيو بالصور وطلب مباشر على الواتساب</p><button type="button" class="btn sm" data-order="صفحة طلبات">اطلب مثله</button>
+        </article>
+        <article class="smp" style="--dbg:#e9f7f5;--dink:#0f3b3a;--dacc:#14a39a">
+          <div class="dm-screen" aria-hidden="true"><div class="dm-nav"><b>عيادة صحتك</b><i></i><i></i></div><div class="dm-hero"><strong>موعدك جاهز بدون انتظار</strong><em>احجز موعد</em></div><div class="dm-row"><s></s><s></s><s></s></div></div>
+          <span class="demo-tag">نموذج تجريبي</span><h4>🩺 عيادة</h4><p>الخدمات والأطباء وحجز موعد بضغطة</p><button type="button" class="btn sm" data-order="موقع عيادة أو أخصائي">اطلب مثله</button>
+        </article>
+        <article class="smp" style="--dbg:#f6efff;--dink:#2e1a47;--dacc:#8a4fd8">
+          <div class="dm-screen" aria-hidden="true"><div class="dm-nav"><b>دار العود</b><i></i><i></i></div><div class="dm-hero"><strong>عطور تترك أثرها بعدك</strong><em>تسوّق العطور</em></div><div class="dm-row"><s></s><s></s><s></s></div></div>
+          <span class="demo-tag">نموذج تجريبي</span><h4>🌸 متجر عطور</h4><p>كتالوج عطور والطلب برسالة جاهزة</p><button type="button" class="btn sm" data-order="كتالوج منتجات">اطلب مثله</button>
+        </article>
+        <article class="smp" style="--dbg:#eef3ff;--dink:#13234a;--dacc:#2f5bd3">
+          <div class="dm-screen" aria-hidden="true"><div class="dm-nav"><b>مكتب الديار</b><i></i><i></i></div><div class="dm-hero"><strong>بيتك الجاي يبدأ من هنا</strong><em>شوف العقارات</em></div><div class="dm-row"><s></s><s></s><s></s></div></div>
+          <span class="demo-tag">نموذج تجريبي</span><h4>🏢 مكتب عقاري</h4><p>العقارات المتاحة وتواصل سريع مع المكتب</p><button type="button" class="btn sm" data-order="بروفايل شركة">اطلب مثله</button>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
@@ -585,13 +651,12 @@ footer{padding-block:40px 28px;overflow:hidden}
     <div class="all-svc">
       <h3>كل اللي أقدّمه</h3>
       <div class="cats">
-        <div class="cat"><b>🌐 المواقع</b><div class="chips"><span>تصميم مواقع الويب</span><span>صفحات هبوط</span><span>مواقع شخصية</span><span>مواقع العيادات</span><span>تجديد المواقع</span><span>رفع الموقع على رابط</span><span class="soon">مواقع بدون كود (Framer)</span><span class="soon">متاجر إلكترونية (سلة)</span></div></div>
-        <div class="cat"><b>📱 التطبيقات والمنصات</b><div class="chips"><span>أدوات تفاعلية وحاسبات</span><span class="soon">تصميم تطبيقات الجوال</span><span class="soon">تصميم المنصات ولوحات التحكم</span></div></div>
-        <div class="cat"><b>🎬 الموشن والمحتوى</b><div class="chips"><span>موشن جرافيك</span><span>تعليق صوتي عربي وترجمة</span><span>كتابة محتوى المواقع</span><span>صور بالذكاء الاصطناعي</span><span class="soon">تصاميم السوشال ميديا</span><span class="soon">شعار وهوية بصرية</span></div></div>
-        <div class="cat"><b>📈 النمو</b><div class="chips"><span>سرعة الموقع</span><span class="soon">الظهور في قوقل (SEO)</span><span class="soon">قياس الزوار (Analytics)</span></div></div>
+        <div class="cat"><b>🌐 المواقع</b><div class="chips"><span>تصميم مواقع الويب</span><span>صفحات هبوط</span><span>مواقع شخصية</span><span>مواقع العيادات</span><span>تجديد المواقع</span><span>رفع الموقع على رابط</span></div></div>
+        <div class="cat"><b>📱 التطبيقات والمنصات</b><div class="chips"><span>أدوات تفاعلية وحاسبات</span></div></div>
+        <div class="cat"><b>🎬 الموشن والمحتوى</b><div class="chips"><span>موشن جرافيك</span><span>تعليق صوتي عربي وترجمة</span><span>كتابة محتوى المواقع</span><span>صور بالذكاء الاصطناعي</span></div></div>
+        <div class="cat"><b>📈 النمو</b><div class="chips"><span>سرعة الموقع</span></div></div>
       </div>
-      <p class="soon-note"><span class="soon">قريباً</span> خدمات أتعلمها الحين وبتنضاف قريب.</p>
-    </div>
+          </div>
 
     <div class="all-svc terms">
       <h3>وش يشمل السعر؟ 📋</h3>
@@ -650,31 +715,9 @@ footer{padding-block:40px 28px;overflow:hidden}
         <div class="meter" aria-hidden="true"><i></i></div>
       </div>
       <div class="tile t-ai">
-        <h3>شغل أسرع بالـ <bdi>AI</bdi> ✨</h3>
-        <p>أستخدم <bdi>Claude</bdi> في البناء، فتوصلك النتيجة أسرع وبجودة أعلى.</p>
+        <h3>نتيجة تفرق في شغلك ✨</h3>
+        <p>موقع يسهّل على عميلك يطلب ويحجز ويخلي نشاطك يبان احترافي من أول نظرة</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="work" class="night">
-  <div class="wrap">
-    <div class="sec-head"><span class="en-tag" dir="ltr"><em>Selected</em> work</span><h2>من أعمالي</h2><p>مشاريع حقيقية بنيتها ونشرتها للناس.</p></div>
-    <div class="work">
-      <div class="proj film">
-        <div class="phone-frame"><video id="film" src="assets/basmatak-film.mp4" poster="assets/basmatak-poster.png" controls playsinline preload="none"></video></div>
-        <div><span class="kind">موشن جرافيك</span><h3>فيلم بصمتك 🎬</h3><p>فيلم موشن جرافيك عمودي مدته 53 ثانية يعرّف بموقع بصمتك. فيه تعليق صوتي عربي ومؤثرات وترجمة، وخط أزرق واحد يرسم كل فكرة: البصمة تصير قلب، والقلب يصير طبق، والطبق يصير مسار مشي وقائمة فحوصات.</p>
-          <p class="credit">🏥 ضمن مبادرة بصمتك التوعوية مع مستشفى ضمد</p>
-          <div class="specs"><span>1080×1920</span><span>53 ثانية</span><span>تعليق صوتي عربي</span><span>Remotion</span></div></div>
-      </div>
-      <a class="proj p1" href="https://basmatak.basmatak.workers.dev/home" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><span class="dots"><i></i><i></i><i></i></span></div><div class="scr scr-basmatak"><span class="pt">بصمتك 🩺</span><span class="ps">موقع توعوي عن السكري</span></div></div>
-        <div><span class="kind">موقع توعوي تفاعلي</span><h3>موقع بصمتك</h3><p>موقع يعرّف بالسكري بأدوات تفاعلية: افحص واعرف وين نتيجتك، والملصق الغذائي بعدسة تشرح كل سطر، واختبر معلوماتك، ومتى تفحصين لسكري الحمل، و12 وصفة مع جداولها الغذائية.</p><p class="credit">🏥 مبادرة توعوية مع مستشفى ضمد</p></div>
-      </a>
-      <a class="proj p2" href="https://claude.ai/artifact/UPq1bRjS3Mvf9RKZi3GNBo" target="_blank" rel="noopener">
-        <div class="frame"><div class="bar"><span class="dots"><i></i><i></i><i></i></span></div><div class="scr"><span class="pt">تقويم التغذية 2027 📅</span><span class="ps">الأيام العالمية للتغذية</span></div></div>
-        <div><span class="kind">تقويم تفاعلي</span><h3>تقويم التغذية 2027</h3><p>كل المناسبات والأيام العالمية للتغذية والصحة في سنة 2027، في تقويم واحد يرجع له أخصائي التغذية وصانع المحتوى.</p></div>
-      </a>
     </div>
   </div>
 </section>
