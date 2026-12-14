@@ -6,12 +6,12 @@
 <meta name="description" content="العز (Alizz Manni): أصمم مواقع عربية ملوّنة وسريعة، صفحات هبوط ومواقع عيادات وموشن جرافيك.">
 <meta property="og:title" content="Alizz Manni | مواقع عربية وموشن جرافيك">
 <meta property="og:description" content="صفحات هبوط ومواقع شخصية ومواقع عيادات وموشن جرافيك، مبنية للجوال أول وبالعربي صح.">
-<meta property="og:image" content="https://dtalizzmanni.github.io/alizz-manni/assets/og.png">
-<meta property="og:url" content="https://dtalizzmanni.github.io/alizz-manni/">
+<meta property="og:image" content="https://alizzmanni.pages.dev/assets/og.png">
+<meta property="og:url" content="https://alizzmanni.pages.dev/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alizzmanni">
-<meta name="twitter:image" content="https://dtalizzmanni.github.io/alizz-manni/assets/og.png">
+<meta name="twitter:image" content="https://alizzmanni.pages.dev/assets/og.png">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Alizz Manni</title>
@@ -299,6 +299,18 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .chips span.soon::after{content:" · قريباً";font-size:.8rem}
 .soon-note{margin:20px 0 0;color:var(--soft);font-size:.92rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media (max-width:700px){.cats{grid-template-columns:1fr}}
+/* show 3 main services / 4 ready solutions first */
+.panels:not(.all) .panel.extra,.biz-grid:not(.all) .bz.extra{display:none}
+.more-row{display:flex;justify-content:center;margin-top:18px}
+.terms .t-lead{color:var(--soft);margin:0 0 18px}
+.t-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.t-col{border:2px solid var(--ink);border-radius:20px;padding:16px 18px;background:var(--paper)}
+.t-col.yes{background:color-mix(in srgb,var(--mint) 16%,var(--white))}
+.t-col.no{background:color-mix(in srgb,var(--coral) 12%,var(--white))}
+.t-col>b{display:block;font-family:var(--f-display);font-size:1.1rem;margin-bottom:8px}
+.t-col ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:.95rem}
+@media (max-width:700px){.t-cols{grid-template-columns:1fr}}
+.o-warn{margin:10px 0 0;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:color-mix(in srgb,var(--sun) 35%,var(--white));font-size:.92rem}
 
 /* living background */
 .bg-motion{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -462,8 +474,6 @@ footer{padding-block:40px 28px;overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-</head>
-<body>
 
 <div id="loader" aria-hidden="true"><b id="pct">0</b><span>%</span></div>
 <div dir="rtl">
@@ -552,22 +562,24 @@ footer{padding-block:40px 28px;overflow:hidden}
     <div class="sec-head">
       <h2>خدماتي</h2>
       <svg class="squiggle" viewBox="0 0 140 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 10c12-10 20-10 27 0s15 10 27 0 20-10 27 0 15 10 27 0 18-8 26-2"/></svg>
-      <p>مرّر على أي لوح أو اضغطه، ويفتح لك تفاصيل الخدمة.</p>
+      <p>ثلاث خدمات أساسية تبدأ منها. مرّر على أي لوح أو اضغطه، ويفتح لك تفاصيل الخدمة.</p>
     </div>
     <div class="panels" id="panels" role="list"></div>
+    <div class="more-row"><button type="button" class="btn sm more-btn" data-more="panels" aria-expanded="false">شوف باقي الخدمات (4) ↓</button></div>
 
     <div class="biz">
       <div class="biz-head"><h3>حلول جاهزة لكل نشاط</h3><p>أشياء بسيطة وسريعة، تطلع لنشاطك حضور يرتّب شغلك ويجيب لك زباين.</p></div>
-      <div class="biz-grid">
+      <div class="biz-grid" id="bizgrid">
         <article class="bz" style="--c:var(--sun)"><span class="bz-e">☕</span><b>منيو إلكتروني</b><small>للكافيهات والمطاعم</small><p>منيو بالصور والأسعار يفتح من باركود على الطاولة. بدون اشتراك شهري، وتحديث الأسعار برسالة.</p><span class="bz-p">يبدأ من <b>350</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="منيو إلكتروني">اطلب</button></article>
         <article class="bz" style="--c:var(--pink)"><span class="bz-e">💇‍♀️</span><b>صفحة حجز</b><small>للصالونات والمشاغل والحلاقين</small><p>خدماتك وأسعارك وزر حجز على الواتساب، بدون اتصالات كثيرة.</p><span class="bz-p">يبدأ من <b>600</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة حجز">اطلب</button></article>
         <article class="bz" style="--c:var(--mint)"><span class="bz-e">🛍️</span><b>كتالوج منتجات</b><small>للمحلات والأسر المنتجة</small><p>منتجاتك بالصور، والعميل يطلب برسالة واتساب جاهزة.</p><span class="bz-p">يبدأ من <b>700</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="كتالوج منتجات">اطلب</button></article>
         <article class="bz" style="--c:var(--lilac)"><span class="bz-e">🏢</span><b>بروفايل شركة</b><small>للشركات والمؤسسات</small><p>موقع تعريفي مرتب: من نحن، خدماتنا، أعمالنا، وتواصل.</p><span class="bz-p">يبدأ من <b>1,800</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بروفايل شركة">اطلب</button></article>
-        <article class="bz" style="--c:#7c9bff"><span class="bz-e">🔗</span><b>رابط البايو</b><small>لأصحاب الحسابات والمؤثرين</small><p>صفحة وحدة بكل روابطك بشكل يشبهك، بدل روابط التطبيقات الجاهزة.</p><span class="bz-p">يبدأ من <b>250</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="رابط البايو">اطلب</button></article>
-        <article class="bz" style="--c:var(--coral)"><span class="bz-e">📇</span><b>بطاقة أعمال رقمية</b><small>للموظفين وأصحاب المهن</small><p>بطاقة برابط وباركود: اسمك وعملك وأرقامك، تحفظ بضغطة.</p><span class="bz-p">يبدأ من <b>200</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بطاقة أعمال رقمية">اطلب</button></article>
-        <article class="bz" style="--c:#ffb27d"><span class="bz-e">🎉</span><b>صفحة عرض أو مناسبة</b><small>للعروض والافتتاحات والدعوات</small><p>صفحة لعرض خاص أو افتتاح فرع أو دعوة، مع عداد تنازلي.</p><span class="bz-p">يبدأ من <b>300</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة عرض أو مناسبة">اطلب</button></article>
-        <article class="bz" style="--c:var(--sun)"><span class="bz-e">🍔</span><b>صفحة طلبات</b><small>للمطاعم والتوصيل المنزلي</small><p>يختار العميل طلبه، والطلب يوصلك مرتب على الواتساب.</p><span class="bz-p">يبدأ من <b>900</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة طلبات">اطلب</button></article>
+        <article class="bz extra" style="--c:#7c9bff"><span class="bz-e">🔗</span><b>رابط البايو</b><small>لأصحاب الحسابات والمؤثرين</small><p>صفحة وحدة بكل روابطك بشكل يشبهك، بدل روابط التطبيقات الجاهزة.</p><span class="bz-p">يبدأ من <b>250</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="رابط البايو">اطلب</button></article>
+        <article class="bz extra" style="--c:var(--coral)"><span class="bz-e">📇</span><b>بطاقة أعمال رقمية</b><small>للموظفين وأصحاب المهن</small><p>بطاقة برابط وباركود: اسمك وعملك وأرقامك، تحفظ بضغطة.</p><span class="bz-p">يبدأ من <b>200</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="بطاقة أعمال رقمية">اطلب</button></article>
+        <article class="bz extra" style="--c:#ffb27d"><span class="bz-e">🎉</span><b>صفحة عرض أو مناسبة</b><small>للعروض والافتتاحات والدعوات</small><p>صفحة لعرض خاص أو افتتاح فرع أو دعوة، مع عداد تنازلي.</p><span class="bz-p">يبدأ من <b>300</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة عرض أو مناسبة">اطلب</button></article>
+        <article class="bz extra" style="--c:var(--sun)"><span class="bz-e">🍔</span><b>صفحة طلبات</b><small>للمطاعم والتوصيل المنزلي</small><p>يختار العميل طلبه، والطلب يوصلك مرتب على الواتساب.</p><span class="bz-p">يبدأ من <b>900</b> ريال</span><button type="button" class="btn sm bz-btn" data-order="صفحة طلبات">اطلب</button></article>
       </div>
+      <div class="more-row"><button type="button" class="btn sm more-btn" data-more="bizgrid" aria-expanded="false">شوف باقي الحلول (4) ↓</button></div>
     </div>
 
     <div class="all-svc">
@@ -579,8 +591,29 @@ footer{padding-block:40px 28px;overflow:hidden}
         <div class="cat"><b>📈 النمو</b><div class="chips"><span>سرعة الموقع</span><span class="soon">الظهور في قوقل (SEO)</span><span class="soon">قياس الزوار (Analytics)</span></div></div>
       </div>
       <p class="soon-note"><span class="soon">قريباً</span> خدمات أتعلمها الحين وبتنضاف قريب.</p>
-      <p class="soon-note">الأسعار مبدئية وتبدأ من الرقم المكتوب. السعر النهائي يتحدد حسب عدد الصفحات والمحتوى والمدة.</p>
-      <p class="soon-note">🌍 النشر والاستضافة مجانية على خدمات عالمية، وبدون أي اشتراك شهري. الدومين باسمك، مثل yourname.com، يكون عليك وتملكه أنت.</p>
+    </div>
+
+    <div class="all-svc terms">
+      <h3>وش يشمل السعر؟ 📋</h3>
+      <p class="t-lead">الأسعار مبدئية وتبدأ من الرقم المكتوب. السعر النهائي يتحدد حسب عدد الصفحات والمحتوى والمدة، وأرسله لك مكتوب قبل ما نبدأ.</p>
+      <div class="t-cols">
+        <div class="t-col yes"><b>✓ داخل في السعر</b><ul>
+          <li>التصميم والبرمجة، ويشتغل زين على الجوال والكمبيوتر.</li>
+          <li><b>جولتين تعديل</b> على التصميم قبل التسليم.</li>
+          <li>نشر الموقع على رابط حقيقي، وربط الدومين إذا عندك.</li>
+          <li><b>دعم 30 يوم</b> بعد الإطلاق: أي خلل في الموقع أصلحه مجاناً.</li>
+          <li>تعديل نصوص وصور وأسعار بسيطة خلال فترة الدعم.</li>
+        </ul></div>
+        <div class="t-col no"><b>✕ خارج السعر</b><ul>
+          <li>الدومين باسمك، مثل <bdi>yourname.com</bdi>. تقريباً 50 ريال بالسنة، وتملكه أنت.</li>
+          <li>كتابة المحتوى والصور، إذا ما كانت جاهزة عندك.</li>
+          <li>صفحات أو أقسام جديدة ما كانت في الاتفاق.</li>
+          <li>التعديلات بعد الـ 30 يوم، وتكون بسعر حسب حجمها.</li>
+          <li>الإيميل الرسمي باسم الدومين، مثل <bdi>info@yourname.com</bdi>.</li>
+        </ul></div>
+      </div>
+      <p class="soon-note">🌍 <span><b>الاستضافة مجانية</b> على خدمات عالمية بدون اشتراك شهري، وتكفي المواقع التعريفية وصفحات الهبوط. إذا احتاج موقعك قاعدة بيانات أو زوار بأعداد ضخمة، أقولك قبل ما نبدأ إذا فيه تكلفة.</span></p>
+      <p class="soon-note">💳 <span>الدفع على دفعتين: <b>50%</b> عند البدء، و<b>50%</b> قبل التسليم.</span></p>
     </div>
   </div>
 </section>
@@ -690,21 +723,22 @@ footer{padding-block:40px 28px;overflow:hidden}
     <div id="o-step1">
       <span class="o-tag">طلب جديد</span>
       <h3 id="o-title">اطلب <span id="o-svc-t">خدمة</span></h3>
-      <p class="o-hint">عبّي بياناتك، ويطلع لك رقم طلب ترسله لي على الواتساب أو الإيميل.</p>
+      <p class="o-hint">هذا النموذج <b>يجهّز لك رسالة الطلب</b> برقم خاص، وأنت ترسلها لي على الواتساب أو الإيميل. الطلب ما يوصلني تلقائياً.</p>
       <label>الخدمة<select id="o-svc" name="svc"></select></label>
       <div class="o-row"><label>اسمك<input id="o-name" name="name" required autocomplete="name" placeholder="مثلاً: محمد"></label>
       <label>رقم جوالك<input id="o-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:left"></label></div>
       <label>اسم نشاطك أو مشروعك<input id="o-biz" name="biz" placeholder="مثلاً: قهوة البيت"></label>
       <label>وش تحتاج بالضبط؟<textarea id="o-det" name="det" rows="3" placeholder="اكتب فكرتك في سطرين: الصفحات، الألوان، أي مثال يعجبك..."></textarea></label>
       <p class="o-err" id="o-err" hidden>اكتب اسمك ورقم جوالك عشان أقدر أتواصل معك.</p>
-      <button type="submit" class="btn blue o-go">أصدر رقم الطلب</button>
-      <ol class="o-steps"><li>عبّي اسمك ورقم جوالك.</li><li>اضغط <b>أصدر رقم الطلب</b>.</li><li>أرسل الطلب برسالة جاهزة على <b>الواتساب</b>، ونسخة على <b>الإيميل</b>.</li></ol>
+      <button type="submit" class="btn blue o-go">جهّز رسالة الطلب</button>
+      <ol class="o-steps"><li>عبّي اسمك ورقم جوالك.</li><li>اضغط <b>جهّز رسالة الطلب</b>.</li><li>أرسل الرسالة الجاهزة على <b>الواتساب</b> أو <b>الإيميل</b>.</li><li>أرد عليك خلال يوم بالسعر النهائي والمدة.</li></ol>
     </div>
     <div id="o-step2" hidden>
       <span class="o-ok">✓</span>
-      <h3>تم تجهيز طلبك</h3>
-      <p class="o-hint">رقم طلبك: <b id="o-num" dir="ltr"></b>. احفظه، وأرسل الطلب الحين عشان أبدأ.</p>
-      <ol class="o-steps"><li>اضغط <b>أرسل على الواتساب</b>، والرسالة جاهزة. اضغط إرسال بس.</li><li>واضغط <b>أرسل بالإيميل</b> عشان توصلني نسخة ثانية.</li></ol>
+      <h3>رسالتك جاهزة، باقي ترسلها</h3>
+      <p class="o-hint">رقم طلبك: <b id="o-num" dir="ltr"></b>. احفظه عشان نرجع له.</p>
+      <p class="o-warn">⚠️ <b>الطلب ما وصلني للحين.</b> يوصلني بس لما تضغط إرسال في الواتساب أو الإيميل.</p>
+      <ol class="o-steps"><li>اختر <b>الواتساب</b> أو <b>الإيميل</b> تحت، والرسالة مكتوبة جاهزة.</li><li>اضغط إرسال في التطبيق اللي ينفتح.</li><li>أرد عليك خلال يوم بالسعر النهائي والمدة.</li></ol>
       <pre id="o-sum" dir="rtl"></pre>
       <div class="o-actions">
         <a id="o-wa" class="btn o-wa" target="_blank" rel="noopener" hidden>أرسل على الواتساب</a>
@@ -804,7 +838,7 @@ const CARDS=[
    x:'<div class="ex-ba"><div class="b4"><s></s><s></s><s></s><em>قبل</em></div><div class="af"><i></i><u></u><em>بعد</em></div></div>'}
 ];
 const panels=$('panels');
-panels.innerHTML=CARDS.map((c,i)=>`<div class="panel" role="listitem" style="--c:${c.c}" data-i="${i}">
+panels.innerHTML=CARDS.map((c,i)=>`<div class="panel${i>2?' extra':''}" role="listitem" style="--c:${c.c}" data-i="${i}">
   <button type="button" class="ptab" aria-expanded="${i===0}" aria-controls="pb${i}"><span class="emo">${c.e}</span><span class="pt">${c.t}</span></button>
   <div class="pbody" id="pb${i}"><div class="pcols"><div class="ptext"><span class="big">${c.e}</span><h3>${c.t}</h3><p>${c.d}</p><ul>${c.l.map(x=>`<li><i>✓</i><span>${x}</span></li>`).join('')}</ul></div><div class="pex" aria-hidden="true">${c.x}</div></div>
     <div class="pfoot"><span class="price">يبدأ من <b>${c.p}</b> ريال${c.u?` <small>${c.u}</small>`:''} <span class="ptime">· التسليم ${c.tm}</span></span><button type="button" class="btn sm" data-order="${c.t}">اطلب ${c.t}</button></div></div>
@@ -812,6 +846,7 @@ panels.innerHTML=CARDS.map((c,i)=>`<div class="panel" role="listitem" style="--c
 function openPanel(i){[...panels.children].forEach(p=>{const on=+p.dataset.i===i;p.classList.toggle('open',on);p.querySelector('.ptab').setAttribute('aria-expanded',String(on));});}
 openPanel(0);
 panels.addEventListener('click',e=>{const p=e.target.closest('.panel');if(p&&!e.target.closest('a'))openPanel(+p.dataset.i);});
+document.querySelectorAll('.more-btn').forEach(b=>{const lbl=b.textContent;b.addEventListener('click',()=>{const g=$(b.dataset.more),on=g.classList.toggle('all');b.setAttribute('aria-expanded',String(on));b.textContent=on?'أخفِ الباقي ↑':lbl;});});
 if(matchMedia('(hover:hover) and (min-width:761px)').matches){panels.addEventListener('mouseover',e=>{const p=e.target.closest('.panel');if(p&&!p.classList.contains('open'))openPanel(+p.dataset.i);});}
 
 // ---------- order popup ----------
@@ -896,5 +931,6 @@ $('copy').addEventListener('click',e=>{
   try{navigator.clipboard.writeText(m.textContent).then(()=>{b.textContent='تم النسخ ✓';const r=b.getBoundingClientRect();confetti(r.left+r.width/2,r.top);setTimeout(()=>b.textContent='نسخ',1800);},fb);}catch(_){fb();}
 });
 </script>
+
 </body>
 </html>

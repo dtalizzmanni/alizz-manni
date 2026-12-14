@@ -2,4 +2,4 @@
 
 موقعي الشخصي: مواقع عربية، صفحات هبوط، مواقع عيادات، وموشن جرافيك.
 
-الرابط: https://dtalizzmanni.github.io/alizz-manni/
+الرابط: https://alizzmanni.pages.dev/ (الرابط الرسمي، Cloudflare). النسخة الاحتياطية على GitHub
